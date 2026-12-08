@@ -33,8 +33,8 @@ Built to feel like the app: a film at the top, the product in real screens, and 
 <img src="assets/site-features.png" width="100%" alt="The features page of the Bite website, with an iPhone and an Apple Watch">
 
 <p>
-  <img src="assets/site-stories.png" width="49.5%" alt="Every workout becomes a story: workout stories fanned out around an iPhone">
-  <img src="assets/site-get-started.png" width="49.5%" alt="Get started today: a 3D dumbbell inside a ring of exercise names, with the download buttons">
+  <img src="assets/site-stories.png" width="49%" alt="Every workout becomes a story: workout stories fanned out around an iPhone">
+  <img src="assets/site-get-started.png" width="49%" alt="Get started today: a 3D dumbbell inside a ring of exercise names, with the download buttons">
 </p>
 
 <br>
