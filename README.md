@@ -1,78 +1,64 @@
-# BITE
+<a href="https://www.bitefitness.app"><img src="assets/hero.gif" width="100%" alt="The top of the Bite website: the brand film behind the title The AI coach for your training and nutrition"></a>
 
-**A smart fitness coach mobile app, designed and built as a solo developer over approximately 9 months.**
+# Bite
 
-BITE brings training, nutrition, recovery, progress and coaching into one experience. Members can plan and log workouts, track meals and see how their activity develops over time. The coach uses that context to offer practical, personalized guidance.
+**The AI coach for your training and nutrition.** Logging workouts and meals is free. The coach reads what you log and tells you what to change next: a lift that has stalled, calories that should move with your weight trend, a week that needs a deload.
 
-I have built the mobile app, Apple Watch companion, backend, internal admin console and marketing site, from product decisions through implementation and release.
+I designed and built Bite on my own: the iPhone app, the Apple Watch and Wear OS apps, the backend, the website and the admin console.
 
-<p align="center"><a href="https://www.bitefitness.app/features"><img src="assets/features-page.png" width="100%" alt="BITE features page showing two iPhones and an Apple Watch with workout screens"></a></p>
+[bitefitness.app](https://www.bitefitness.app) · Coming soon to the App Store and Google Play
 
-<p align="center"><a href="https://www.bitefitness.app/"><img src="assets/button-website.svg" alt="Explore the website" height="50"></a> <a href="https://apps.apple.com/app/id6770621331"><img src="assets/button-app-store.svg" alt="View on the App Store" height="50"></a></p>
+<br>
 
-## What I built
+## The app
 
-| Surface | What it does |
-| --- | --- |
-| **Mobile app** | Plans and logs workouts; tracks food, recovery and progress; brings coaching, goals and community features together. |
-| **Apple Watch** | Starts and follows workouts, logs sets and shows workout information from the wrist. |
-| **Backend** | A Spring Boot API coordinates product logic, data, integrations and background work. |
-| **Admin console** | A separate Next.js app manages users, waitlist, reports, programs, achievements and jobs. |
-| **Marketing site** | A Next.js site with interactive product demos, feature guides, exercise pages and a blog. |
+Log every set and meal, follow a program, and watch your strength and body change over time.
 
-The private backend contains **50+ API controllers** and **200+ versioned database migrations**, rounded from the source tree on 21 October 2026. These describe scope; they are not performance or usage claims. The visual maps below show selected relationships without exposing the production schema or route inventory.
+<img src="assets/app-log.png" width="100%" alt="Log and track: the active workout screen on iPhone, with the next set, last time's weight and today's target">
 
-## Inside the app
+When a lift stalls or recovery drops, the coach notices first and suggests one change you can apply in a tap.
 
-Four phone views cover an active workout, the social feed, nutrition and program discovery. Two captured Apple Watch screens show set logging and the rest timer. All features can be viewed on BITE's marketing website or in the app.
+<img src="assets/app-coach.png" width="100%" alt="Coach and community: the coach screen on iPhone suggesting a swap from Dumbbell Row to Barbell Row after a plateau">
 
-<p align="center"><img src="assets/grid-active-workout.png" width="49%" alt="Active workout in the BITE iPhone app"> <img src="assets/grid-social-feed.png" width="49%" alt="BITE social feed on iPhone"></p>
+Leave the phone in the locker room. The program syncs to the watch and every set syncs back.
 
-<p align="center"><img src="assets/grid-nutrition-tab.png" width="49%" alt="BITE nutrition tab on iPhone"> <img src="assets/grid-discover-tab.png" width="49%" alt="BITE Discover tab on iPhone"></p>
+<img src="assets/app-watch.png" width="100%" alt="Apple Watch and Wear OS: logging a set of Bench Press from the wrist">
 
-<p align="center"><img src="assets/grid-watch-log-set.png" width="49%" alt="Log a set on Apple Watch"> <img src="assets/grid-watch-rest-timer.png" width="49%" alt="Apple Watch rest timer after logging a set"></p>
+<br>
 
-The rest of the product includes onboarding, goals, program import, exercise discovery, nutrition, recovery, achievements, subscriptions, notifications and support flows. Explore the [feature guides](https://www.bitefitness.app/features) or the [App Store listing](https://apps.apple.com/app/id6770621331) for more screens.
+## The website
 
-## The site is part of the product
+Built to feel like the app: a film at the top, the product in real screens, and pages for every feature and exercise.
 
-The marketing site explains the product through working interactions. Its desktop feature section moves through a spiral of app screens as the copy changes.
+<img src="assets/site-features.png" width="100%" alt="The features page of the Bite website, with an iPhone and an Apple Watch">
 
-![Desktop feature spiral moving between BITE screens](assets/spiral-desktop.gif)
+<p>
+  <img src="assets/site-stories.png" width="49.5%" alt="Every workout becomes a story: workout stories fanned out around an iPhone">
+  <img src="assets/site-get-started.png" width="49.5%" alt="Get started today: a 3D dumbbell inside a ring of exercise names, with the download buttons">
+</p>
 
+<br>
 
-The home page opens with a scripted BITE Coach conversation. It demonstrates a coaching suggestion based on training context.
+## Behind it
 
-![Full scripted BITE Coach interaction, from the first question through analysis to the Apply card](assets/coach-full-demo.gif)
+The admin console is where I run the product: members, reports, Discover programs, achievements and background jobs. Shown here with example data.
 
+<img src="assets/admin-overview.png" width="100%" alt="The Bite admin console overview with example data: members, workouts logged, plans and the latest sign-ups">
 
-The site also contains feature guides, an exercise library and a CMS driven blog.
+<br>
 
-## Behind the app: the admin console
+## How it fits together
 
-The internal admin app gives me one place to manage and inspect the product: activity, users, user reports, waitlist, reports, discoverable programs, achievements and background jobs. The screenshot uses **synthetic example data** and shows the interface only.
+<img src="assets/architecture.png" width="100%" alt="Bite's architecture: the iPhone app, the watch apps, the website and the admin console call one Spring Boot API, which uses Postgres, storage, OpenAI and health data; the website reads its articles from Sanity">
 
-![BITE Admin overview with synthetic example data](assets/admin-overview-demo.png)
+- **The backend is the brain, the model is the voice.** Progression, plateau detection, readiness and calorie targets are computed in the API. The language model only puts the result into words, so the coach never guesses.
+- **One API for every surface.** The phone, the watches, the website and the admin console all go through the same Spring Boot service, so a set logged on the wrist shows up everywhere.
+- **A modular monolith.** About 55 controllers and 270+ Flyway migrations in one deployable service, split into modules for training, nutrition, coaching, social, wearables and more.
 
-## How the system fits together
+**Stack:** TypeScript, React Native and Expo · Swift (Apple Watch, widgets) · Kotlin (Wear OS) · Java 17 and Spring Boot · PostgreSQL on Supabase · Next.js and Sanity · OpenAI
 
-The mobile app uses React Native and Expo. The Apple Watch companion extends workout logging. A modular Spring Boot API coordinates product logic and stores durable data in Supabase Postgres. Exercise media and other images use Supabase Storage. The backend owns the coaching decisions and business rules. OpenAI helps interpret user input and phrase the responses in natural language. Oura, Apple watch and WHOOP bring wearable data into recovery. A separate Next.js admin console supports operations, while the Next.js marketing site reads editorial content from Sanity.
+<br>
 
-![Conceptual BITE architecture showing the app, wearables, admin console, marketing site, API and external services](assets/architecture.svg)
+## About this repository
 
-Three choices shaped the implementation:
-
-- **One source of product data.** Workouts, food logs and progress flow through the API so the mobile and companion experiences stay consistent.
-- **Backend owned AI integration.** The app requests coaching through the API, which handles product context and provider calls.
-- **Separate public and operational interfaces.** The admin console runs the product; the marketing site explains it.
-
-### From plan to progress
-
-A member organises exercises into a program, performs a session and records sets. Those records support progress views. Nutrition belongs to the same member experience. This diagram illustrates the main training flow in two rows.
-
-![Two-row conceptual diagram of programs, sessions, set logs and progress](assets/conceptual-data-model.svg)
-
-## My role and what is public
-
-I designed the product and made the architectural decisions that shape how BITE works end to end. As a solo developer, my work has spanned the mobile app, backend, data model, integrations, admin tools, marketing site and releases.
-The application repositories remain private. This case study uses public product imagery, synthetic admin data and conceptual diagrams. It includes no application source code, credentials, production configuration, real member data, route list or production database schema.
+The code is private. This page shows the product as it is: screens from the app and the website, the admin console with example data, and a diagram of how the parts connect. It contains no source code, keys or member data.
